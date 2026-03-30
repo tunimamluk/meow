@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Your Perfect Rubik's Cube</title>
+    <meta name="description" content="Enter your solve time to discover the perfect speedcube tailormade for your skill level.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1 class="title">Find Your Perfect Cube</h1>
+            <p class="subtitle">Tell us your average solve time, or test it right now, and we'll match you with the ultimate speedcube for your skill level.</p>
+        </header>
+
+        <section class="calculator-card glass-panel">
+            
+            <div class="tabs">
+                <button class="tab-btn active" data-target="manual-tab">Enter Time</button>
+                <button class="tab-btn" data-target="timer-tab">Test Your Time</button>
+            </div>
+
+            <div id="manual-tab" class="tab-content active">
+                <div class="input-group">
+                    <label for="solve-time">Your Average Solve Time</label>
+                    <div class="time-inputs">
+                        <div class="time-field">
+                            <input type="number" id="minutes" min="0" max="59" placeholder="00" value="0">
+                            <span class="unit">Min</span>
+                        </div>
+                        <span class="colon">:</span>
+                        <div class="time-field">
+                            <input type="number" id="seconds" min="0" max="59" placeholder="00" value="45">
+                            <span class="unit">Sec</span>
+                        </div>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="cannot-solve">
+                        <label for="cannot-solve">I don't know how to solve one yet / Beginner</label>
+                    </div>
+                </div>
+
+                <button id="recommend-btn-manual" class="primary-btn">
+                    <span>Discover Your Cube</span>
+                    <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+
+            <div id="timer-tab" class="tab-content">
+                <div class="timer-container">
+                    <div class="stopwatch-display" id="stopwatch">00:00.00</div>
+                    
+                    <div class="timer-controls">
+                        <button id="start-stop-btn" class="action-btn play-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            Start
+                        </button>
+                        <button id="reset-timer-btn" class="action-btn reset-btn" disabled>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <p class="timer-hint">Scramble your cube, click start or press Spacebar, and solve!</p>
+
+                <button id="recommend-btn-timer" class="primary-btn hidden" style="margin-top: 2rem;">
+                    <span>Discover Your Cube</span>
+                    <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+            
+        </section>
+
+        <section id="result-section" class="result-card glass-panel hidden">
+            <div class="result-content">
+                <div class="cube-image-container">
+                    <img id="cube-image" src="" alt="Recommended Cube" class="cube-img">
+                </div>
+                <div class="cube-details">
+                    <div class="result-header">
+                        <span id="skill-badge" class="badge">Advanced</span>
+                        <span id="user-time-display" class="user-time">Time: 45s</span>
+                    </div>
+                    <h2 id="cube-name">X-Man Tornado V3</h2>
+                    <p id="cube-description">A favorite among serious cubers. Buttery smooth, extremely customizable, and used to break world records.</p>
+                    
+                    <div class="features">
+                        <div class="feature-item">
+                            <div class="feature-icon">✨</div>
+                            <span id="feature-1">Magnetic Core</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">⚡</div>
+                            <span id="feature-2">Ultra Fast</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="action-buttons">
+                <a id="buy-link" href="#" target="_blank" class="primary-btn buy-btn">
+                    <span>Buy Now</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                </a>
+                <button id="reset-btn" class="secondary-btn">Start Over</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
